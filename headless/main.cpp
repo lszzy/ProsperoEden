@@ -379,6 +379,11 @@ static void ConfigureRadvCache() {
         // could drop part of what it compiled the time before (#170). An environment that
         // sets a size keeps it.
         setenv("MESA_SHADER_CACHE_MAX_SIZE", "4G", 0);
+        // Leave descriptors for LayeredFS reads, save data and other services.
+        setenv("MESA_DISK_CACHE_DATABASE_NUM_PARTS", "4", 0);
+        const char* parts = std::getenv("MESA_DISK_CACHE_DATABASE_NUM_PARTS");
+        const std::string budget = std::string{"VFS cap 128, Mesa parts "} + (parts ? parts : "unset");
+        Eden::Report("cache", budget.c_str());
     }
     // Where the driver keeps compiled shaders between starts. Without a folder it can write,
     // every start compiles all of a game's pipelines again (minutes for a large game). The
