@@ -73,7 +73,7 @@ eden_source_override(core hle/kernel/k_spin_lock.cpp "${PORT_BUILD_DIR}/k_spin_l
 # when it is next read.
 file(READ "${PROJECT_SOURCE_DIR}/src/core/file_sys/vfs/vfs_real.cpp" vfs_real_source)
 set(open_files_old "constexpr size_t MaxOpenFiles = 8192;")
-eden_patch(vfs_real_source "${open_files_old}" "constexpr size_t MaxOpenFiles = 512;"
+eden_patch(vfs_real_source "${open_files_old}" "constexpr size_t MaxOpenFiles = 128;"
     "Pinned vfs_real.cpp MaxOpenFiles changed")
 write_derived("${PORT_BUILD_DIR}/vfs_real.cpp" "${vfs_real_source}")
 eden_source_override(core file_sys/vfs/vfs_real.cpp "${PORT_BUILD_DIR}/vfs_real.cpp")
